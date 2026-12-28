@@ -50,7 +50,7 @@
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', tell) : tell();
       }, true);
     </script>
-    <script type="module" crossorigin src="./assets/index-DuI3YCNK.js"></script>
+    <script type="module" crossorigin src="./assets/index-D_rqvXJP.js"></script>
   </head>
   <body data-state="loading">
     <canvas id="scene" aria-label="Salle du trône de Grumboss"></canvas>
@@ -180,6 +180,11 @@
       <h2 id="result-title"></h2>
       <p id="result-text"></p>
       <p id="result-score"><b></b><span></span></p>
+      <div id="result-rank" hidden>
+        <ul class="tiles"></ul>
+        <p role="status"></p>
+        <button type="button" data-ranking="open"><i data-icon="trophy"></i><span></span></button>
+      </div>
       <p id="result-lesson" class="note" hidden><i data-icon="alert"></i><span></span> <strong></strong></p>
       <p id="result-feat" class="note" hidden><i data-icon="star"></i><strong></strong><span></span></p>
       <ul id="result-more" class="tiles"></ul>
@@ -197,6 +202,10 @@
     <dialog id="forge" aria-labelledby="forge-title">
       <h2 id="forge-title">Forge du trône</h2>
       <p id="forge-embers" class="embers"><i data-icon="ember"></i><span></span></p>
+      <h3>Arme</h3>
+      <p class="dim">Elle remplace le poing sismique. Une seule à la fois.</p>
+      <div id="weapons"></div>
+      <h3>Pouvoirs du trône</h3>
       <div id="upgrades"></div>
       <div class="actions">
         <button type="button" class="main" data-action="restart"><i data-icon="restart"></i><span>Rejouer</span></button>
@@ -204,10 +213,47 @@
       </div>
     </dialog>
 
+    <dialog id="account" aria-labelledby="account-title">
+      <h2 id="account-title"></h2>
+      <p id="account-text"></p>
+      <div id="account-google">
+        <button type="button" data-ranking="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg><span>Continuer avec Google</span></button>
+        <p>ou</p>
+      </div>
+      <form>
+        <label><span>E-mail</span><input type="email" name="email" autocomplete="email" required /></label>
+        <label><span>Mot de passe <small>8 caractères au moins</small></span><input type="password" name="password" minlength="8" maxlength="72" required /></label>
+        <label><span>Pseudo <small>visible par tous : pas ton vrai nom</small></span><input type="text" name="nickname" minlength="3" maxlength="16" autocomplete="nickname" spellcheck="false" required /></label>
+        <p id="account-status" role="status"></p>
+        <button type="submit" class="main"><span></span></button>
+      </form>
+      <p id="account-terms">Compte gratuit et facultatif, à partir de 16 ans. Ton adresse reste privée et ne sert qu’à te connecter. Tu peux tout effacer quand tu veux.</p>
+      <button type="button" class="link" data-ranking="switch"></button>
+      <button type="button" class="link" data-ranking="forgot">Mot de passe oublié ?</button>
+      <button type="button" class="link" data-ranking="close">Plus tard</button>
+    </dialog>
+
+    <dialog id="ranking" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Classements</h2>
+      <p id="ranking-me"></p>
+      <div id="ranking-regions" role="group" aria-label="Région"></div>
+      <p id="ranking-mine" role="status"></p>
+      <ol id="ranking-list"></ol>
+      <details class="list">
+        <summary>Mon compte</summary>
+        <p id="ranking-email"></p>
+        <button type="button" data-ranking="rename">Changer de pseudo</button>
+        <button type="button" data-ranking="leave">Me déconnecter</button>
+        <button type="button" data-ranking="delete"></button>
+      </details>
+      <div class="actions"><button type="button" class="main" data-ranking="close"><span>Retour</span></button></div>
+    </dialog>
+
     <dialog id="about" aria-labelledby="about-title">
       <h2 id="about-title">À propos</h2>
-      <p>GRUMBOSS est un <strong>prototype gratuit</strong>. Pas de compte, de publicité ni d’achat.</p>
+      <p>GRUMBOSS est un <strong>prototype gratuit</strong>. Pas de publicité ni d’achat.</p>
       <p>Tes réglages, ton record et ta progression restent sur cet appareil. L’hébergeur du site peut traiter des données techniques, comme l’adresse IP.</p>
+      <p id="about-ranking" hidden>À la fin d’une partie, ton score et ta grande région (d’après ton fuseau horaire) partent vers le serveur du classement, pour calculer ta place. Rien n’y est gardé sans compte. Avec un compte, il garde ton e-mail, ton pseudo et tes meilleurs scores ; seuls le pseudo et les scores sont visibles des autres joueurs connectés.</p>
       <p>Pour savoir si le jeu plaît, l’outil Umami compte les visites, les parties et les vagues, avec le pays, la langue et le type d’appareil. Ni cookie, ni nom. À couper dans les réglages : « Mesure d’audience ».</p>
       <p>Tes attaques évoluent en les utilisant, pendant la partie. Rien n’est tiré au sort, rien ne s’achète.</p>
       <p>Braises : gagnées seulement en jouant, sans limite de temps. Elles ne s’achètent pas et ne se perdent pas.</p>
@@ -218,6 +264,6 @@
       <button type="button" class="main" data-action="back">Retour</button>
     </dialog>
 
-      <link rel="stylesheet" crossorigin href="./assets/index-D0wAg6Il.css">
+      <link rel="stylesheet" crossorigin href="./assets/index-DcT3mMo2.css">
   </body>
 </html>
