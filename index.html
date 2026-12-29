@@ -50,7 +50,7 @@
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', tell) : tell();
       }, true);
     </script>
-    <script type="module" crossorigin src="./assets/index-C3doEtgm.js"></script>
+    <script type="module" crossorigin src="./assets/index-C9uRHVuN.js"></script>
   </head>
   <body data-state="loading">
     <canvas id="scene" aria-label="Salle du trône de Grumboss"></canvas>
@@ -199,6 +199,20 @@
       </div>
     </dialog>
 
+    <dialog id="triumph" aria-labelledby="triumph-title">
+      <div id="triumph-sparks" aria-hidden="true"></div>
+      <div id="triumph-glory" aria-hidden="true"></div>
+      <h2 id="triumph-title"></h2>
+      <p id="triumph-score"><b></b><span>points</span></p>
+      <ul class="tiles"></ul>
+      <p id="triumph-word" role="status"></p>
+      <div class="actions">
+        <p id="triumph-why">Ton score n’est pas encore au classement. Crée ton compte gratuit pour l’y inscrire.</p>
+        <button type="button" class="main" data-ranking="open"><i data-icon="trophy"></i><span></span></button>
+        <button type="button" class="link" data-ranking="close"></button>
+      </div>
+    </dialog>
+
     <dialog id="forge" aria-labelledby="forge-title">
       <h2 id="forge-title">Forge du trône</h2>
       <p id="forge-embers" class="embers" role="img"><i data-icon="ember"></i><span></span></p>
@@ -276,6 +290,6 @@
       <button type="button" class="main" data-action="back">Retour</button>
     </dialog>
 
-      <link rel="stylesheet" crossorigin href="./assets/index-BQGV2Kk8.css">
+      <link rel="stylesheet" crossorigin href="./assets/index-Ug_Z-yQX.css">
   </body>
 </html>
