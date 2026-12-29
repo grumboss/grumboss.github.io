@@ -50,7 +50,7 @@
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', tell) : tell();
       }, true);
     </script>
-    <script type="module" crossorigin src="./assets/index-D_rqvXJP.js"></script>
+    <script type="module" crossorigin src="./assets/index-OHMq5MDe.js"></script>
   </head>
   <body data-state="loading">
     <canvas id="scene" aria-label="Salle du trône de Grumboss"></canvas>
@@ -201,10 +201,21 @@
 
     <dialog id="forge" aria-labelledby="forge-title">
       <h2 id="forge-title">Forge du trône</h2>
-      <p id="forge-embers" class="embers"><i data-icon="ember"></i><span></span></p>
-      <h3>Arme</h3>
-      <p class="dim">Elle remplace le poing sismique. Une seule à la fois.</p>
-      <div id="weapons"></div>
+      <p id="forge-embers" class="embers" role="img"><i data-icon="ember"></i><span></span></p>
+      <div id="arsenal">
+        <div id="stand">
+          <canvas id="showcase" role="img" aria-label="Arme en 3D"></canvas>
+          <h4></h4>
+          <p>Glisse pour tourner</p>
+        </div>
+        <div id="weapons" role="group" aria-label="Arme"></div>
+        <div id="weapon-card">
+          <p></p>
+          <dl></dl>
+          <button type="button" id="wield"></button>
+          <p class="dim">Elle remplace le poing sismique. Une seule à la fois.</p>
+        </div>
+      </div>
       <h3>Pouvoirs du trône</h3>
       <div id="upgrades"></div>
       <div class="actions">
@@ -264,6 +275,6 @@
       <button type="button" class="main" data-action="back">Retour</button>
     </dialog>
 
-      <link rel="stylesheet" crossorigin href="./assets/index-DcT3mMo2.css">
+      <link rel="stylesheet" crossorigin href="./assets/index-B6LWoCKa.css">
   </body>
 </html>
