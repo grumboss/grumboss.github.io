@@ -50,7 +50,7 @@
         document.readyState === 'loading' ? addEventListener('DOMContentLoaded', tell) : tell();
       }, true);
     </script>
-    <script type="module" crossorigin src="./assets/index-D3ArLmTN.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bq-8OL9K.js"></script>
   </head>
   <body data-state="loading">
     <canvas id="scene" aria-label="Salle du trône de Grumboss"></canvas>
@@ -256,6 +256,7 @@
         <label><span>E-mail</span><input type="email" name="email" autocomplete="email" required /></label>
         <label><span>Mot de passe <small>8 caractères au moins</small></span><input type="password" name="password" minlength="8" maxlength="72" required /></label>
         <label><span>Pseudo <small>visible par tous : pas ton vrai nom</small></span><input type="text" name="nickname" minlength="3" maxlength="16" autocomplete="nickname" spellcheck="false" required /></label>
+        <label><span>Drapeau <small>visible par tous</small></span><span class="with-flag"><span id="account-flag"></span><select name="country" autocomplete="off" required></select></span><small id="account-worldwide" role="status" hidden>Sans drapeau, tu es classé seulement dans le monde.</small></label>
         <p id="account-status" role="status"></p>
         <button type="submit" class="main"><span></span></button>
       </form>
@@ -290,7 +291,7 @@
       <details id="profile-account" class="list">
         <summary>Mon compte</summary>
         <p id="profile-email"></p>
-        <button type="button" data-ranking="rename">Changer de pseudo</button>
+        <button type="button" data-ranking="rename">Changer de pseudo ou de drapeau</button>
         <button type="button" data-ranking="leave">Me déconnecter</button>
         <button type="button" data-ranking="delete"></button>
       </details>
@@ -307,7 +308,7 @@
       <h2 id="about-title">À propos</h2>
       <p>GRUMBOSS est un <strong>prototype gratuit</strong>. Pas de publicité ni d’achat.</p>
       <p>Tes réglages, ton record et ta progression restent sur cet appareil. L’hébergeur du site peut traiter des données techniques, comme l’adresse IP.</p>
-      <p id="about-ranking" hidden>À la fin d’une partie, ton score et ta grande région (d’après ton fuseau horaire) partent vers le serveur du classement, pour calculer ta place. Rien n’y est gardé sans compte. Avec un compte, il garde ton e-mail, ton pseudo et tes meilleurs scores, et ce que Google transmet si tu passes par lui (nom, photo) ; seuls le pseudo et les scores sont visibles des autres joueurs connectés.</p>
+      <p id="about-ranking" hidden>À la fin d’une partie, ton score et ta grande région (d’après ton fuseau horaire) partent vers le serveur du classement, pour calculer ta place. Rien n’y est gardé sans compte. Avec un compte, il garde ton e-mail, ton pseudo, ton drapeau et tes meilleurs scores, et ce que Google transmet si tu passes par lui (nom, photo) ; seuls le pseudo, le drapeau et les scores sont visibles des autres joueurs connectés.</p>
       <p>Pour savoir si le jeu plaît, l’outil Umami compte les visites, les parties et les vagues, avec le pays, la langue et le type d’appareil. Ni cookie, ni nom. À couper dans les réglages : « Mesure d’audience ».</p>
       <p>Tes attaques évoluent en les utilisant, pendant la partie. Rien n’est tiré au sort, rien ne s’achète.</p>
       <p>Braises : gagnées seulement en jouant, sans limite de temps. Elles ne s’achètent pas et ne se perdent pas.</p>
@@ -319,6 +320,6 @@
       <button type="button" class="main" data-action="back">Retour</button>
     </dialog>
 
-      <link rel="stylesheet" crossorigin href="./assets/index-7ptVLAAz.css">
+      <link rel="stylesheet" crossorigin href="./assets/index-14lgwQXf.css">
   </body>
 </html>
